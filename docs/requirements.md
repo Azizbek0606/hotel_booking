@@ -19,3 +19,5 @@ Tekshirish: Maya R101 ni bekor qiladi → R7 12–14 noyabr uchun yana bo'sh.
 ## R5 · Ko'rish
 Bronni uning identifikatori orqali ko'rish mumkin.
 Tekshirish: R101 → Maya, R7, 12–14 noyabr, Tasdiqlangan.
+## R6 · Failed message: 
+If the confirmation cannot be sent, the booking stays saved and Accepted, and the failure is reported.

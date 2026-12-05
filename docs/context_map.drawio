@@ -1,0 +1,154 @@
+<mxfile host="Electron" pages="2">
+  <diagram name="Page-1" id="6QzIVUvJza9_P8hXJMIT">
+    <mxGraphModel dx="964" dy="755" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart BT\n    Rooms[\&quot;&lt;b&gt;Rooms (Inventory)&lt;/b&gt;&lt;br/&gt;Knows which rooms the hotel sells,&lt;br/&gt;their type, nightly price,&lt;br/&gt;and whether out of service\&quot;]\n    Payments[\&quot;&lt;b&gt;Payments&lt;/b&gt;&lt;br/&gt;Owns deposits and their status:&lt;br/&gt;Paid or Declined.&lt;br/&gt;Money rules only\&quot;]\n    Reservations[\&quot;&lt;b&gt;Reservations&lt;/b&gt;&lt;br/&gt;Owns guests, stays, reservations (R101)&lt;br/&gt;Status: Confirmed / Cancelled&lt;br/&gt;Rule: no overlapping Confirmed stays\&quot;]\n    Notifications[\&quot;&lt;b&gt;Notifications&lt;/b&gt;&lt;br/&gt;Owns messages, channel (email/SMS)&lt;br/&gt;and delivery status: Sent or Failed\&quot;]\n\n    Reservations --&gt;|\&quot;Asks: which rooms exist?\&quot;| Rooms\n    Reservations --&gt;|\&quot;Asks: take a deposit (P17)\&quot;| Payments\n    Reservations -.-&gt;|\&quot;Announces: ReservationConfirmed\&quot;| Notifications\n\n    style Rooms fill:#ffffff,stroke:#333333,color:#000000\n    style Payments fill:#ffffff,stroke:#333333,color:#000000\n    style Notifications fill:#ffffff,stroke:#333333,color:#000000\n    style Reservations fill:#d5e8d4,stroke:#82b366,color:#000000\n\n    linkStyle 2 stroke:#2e7d32,stroke-width:2px\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="JWSrKfWZuks-KfnDpZ9V-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Rooms (Inventory)&lt;/b&gt;&#xa;Knows which rooms the hotel sells,&#xa;their type, nightly price,&#xa;and whether out of service" mermaidId="n:Rooms" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Rooms (Inventory)&lt;/b&gt;&#xa;Knows which rooms the hotel sells,&#xa;their type, nightly price,&#xa;and whether out of service" id="JWSrKfWZuks-KfnDpZ9V-2">
+          <mxCell parent="JWSrKfWZuks-KfnDpZ9V-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="192" width="152" x="30" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Payments&lt;/b&gt;&#xa;Owns deposits and their status:&#xa;Paid or Declined.&#xa;Money rules only" mermaidId="n:Payments" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Payments&lt;/b&gt;&#xa;Owns deposits and their status:&#xa;Paid or Declined.&#xa;Money rules only" id="JWSrKfWZuks-KfnDpZ9V-3">
+          <mxCell parent="JWSrKfWZuks-KfnDpZ9V-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="222" y="93" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Reservations&lt;/b&gt;&#xa;Owns guests, stays, reservations (R101)&#xa;Status: Confirmed / Cancelled&#xa;Rule: no overlapping Confirmed stays" mermaidId="n:Reservations" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Reservations&lt;/b&gt;&#xa;Owns guests, stays, reservations (R101)&#xa;Status: Confirmed / Cancelled&#xa;Rule: no overlapping Confirmed stays" id="JWSrKfWZuks-KfnDpZ9V-4">
+          <mxCell parent="JWSrKfWZuks-KfnDpZ9V-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="172" width="152" x="222" y="323" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;Notifications&lt;/b&gt;&#xa;Owns messages, channel (email/SMS)&#xa;and delivery status: Sent or Failed" mermaidId="n:Notifications" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;Notifications&lt;/b&gt;&#xa;Owns messages, channel (email/SMS)&#xa;and delivery status: Sent or Failed" id="JWSrKfWZuks-KfnDpZ9V-5">
+          <mxCell parent="JWSrKfWZuks-KfnDpZ9V-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="414" y="93" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Asks: which rooms exist?" mermaidId="e:Reservations-&gt;Rooms#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.28;exitY=0;entryX=0.5;entryY=1;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Asks: which rooms exist?" id="JWSrKfWZuks-KfnDpZ9V-6">
+          <mxCell edge="1" parent="JWSrKfWZuks-KfnDpZ9V-1" source="JWSrKfWZuks-KfnDpZ9V-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.28;exitY=0;entryX=0.5;entryY=1;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="JWSrKfWZuks-KfnDpZ9V-2">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="265" y="303" />
+                <mxPoint x="106" y="303" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Asks: take a deposit (P17)" mermaidId="e:Reservations-&gt;Payments#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Asks: take a deposit (P17)" id="JWSrKfWZuks-KfnDpZ9V-7">
+          <mxCell edge="1" parent="JWSrKfWZuks-KfnDpZ9V-1" source="JWSrKfWZuks-KfnDpZ9V-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="JWSrKfWZuks-KfnDpZ9V-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Announces: ReservationConfirmed" mermaidId="e:Reservations-&gt;Notifications#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;strokeColor=#2e7d32;strokeWidth=2;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.72;exitY=0;entryX=0.5;entryY=1;targetPerimeterSpacing=4;" mermaidBaseValue="Announces: ReservationConfirmed" id="JWSrKfWZuks-KfnDpZ9V-8">
+          <mxCell edge="1" parent="JWSrKfWZuks-KfnDpZ9V-1" source="JWSrKfWZuks-KfnDpZ9V-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;strokeColor=#2e7d32;strokeWidth=2;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.72;exitY=0;entryX=0.5;entryY=1;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="JWSrKfWZuks-KfnDpZ9V-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="331" y="303" />
+                <mxPoint x="490" y="303" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="_UA9hepc5YojmizpF05N" name="Modules">
+    <mxGraphModel dx="964" dy="755" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;flowchart TB\n    Reservations[\&quot;Reservations&lt;br/&gt;(BookingService, booking rule)\&quot;]\n    RoomsContract[\&quot;Rooms contract&lt;br/&gt;(Room, RoomCatalog)\&quot;]\n    PaymentsContract[\&quot;Payments contract&lt;br/&gt;(PaymentStatus, PaymentService)\&quot;]\n    NotificationsContract[\&quot;Notifications contract&lt;br/&gt;(Confirmation, NotificationSender)\&quot;]\n    EmailSender[\&quot;Notifications internal:&lt;br/&gt;EmailNotificationSender\&quot;]\n\n    Reservations -. \&quot;Uses\&quot; .-&gt; RoomsContract\n    Reservations -. \&quot;Uses\&quot; .-&gt; PaymentsContract\n    Reservations -. \&quot;Uses\&quot; .-&gt; NotificationsContract\n    EmailSender -. \&quot;Implements\&quot; .-&gt; NotificationsContract\n    Reservations -. \&quot;Forbidden\&quot; .-&gt; EmailSender\n\n    style Reservations fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724\n    style RoomsContract fill:#ffffff,stroke:#333333,stroke-width:1.5px,color:#111111\n    style PaymentsContract fill:#ffffff,stroke:#333333,stroke-width:1.5px,color:#111111\n    style NotificationsContract fill:#ffffff,stroke:#333333,stroke-width:1.5px,color:#111111\n    style EmailSender fill:#e8dff5,stroke:#6f42c1,stroke-width:2px,stroke-dasharray: 5 5,color:#2d1b4e\n\n    linkStyle 4 stroke:#dc3545,stroke-width:2.5px,color:#dc3545\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="jjQM1GKQJtw0EDTHLO90-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;fontColor=default;strokeWidth=2;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Reservations&#xa;(BookingService, booking rule)" mermaidId="n:Reservations" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d4edda;strokeColor=#28a745;fontColor=#155724;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Reservations&#xa;(BookingService, booking rule)" id="jjQM1GKQJtw0EDTHLO90-2">
+          <mxCell parent="jjQM1GKQJtw0EDTHLO90-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#d4edda;strokeColor=#28a745;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="287" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Rooms contract&#xa;(Room, RoomCatalog)" mermaidId="n:RoomsContract" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#333333;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Rooms contract&#xa;(Room, RoomCatalog)" id="jjQM1GKQJtw0EDTHLO90-3">
+          <mxCell parent="jjQM1GKQJtw0EDTHLO90-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="30" y="238" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Payments contract&#xa;(PaymentStatus, PaymentService)" mermaidId="n:PaymentsContract" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#333333;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Payments contract&#xa;(PaymentStatus, PaymentService)" id="jjQM1GKQJtw0EDTHLO90-4">
+          <mxCell parent="jjQM1GKQJtw0EDTHLO90-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="222" y="238" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Notifications contract&#xa;(Confirmation, NotificationSender)" mermaidId="n:NotificationsContract" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=1.5;fillColor=default;strokeColor=#333333;fontColor=#111111;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Notifications contract&#xa;(Confirmation, NotificationSender)" id="jjQM1GKQJtw0EDTHLO90-5">
+          <mxCell parent="jjQM1GKQJtw0EDTHLO90-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=default;strokeColor=#333333;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="152" x="416" y="425" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Notifications internal:&#xa;EmailNotificationSender" mermaidId="n:EmailSender" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8dff5;strokeColor=#6f42c1;fontColor=#2d1b4e;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;" mermaidBaseValue="Notifications internal:&#xa;EmailNotificationSender" id="jjQM1GKQJtw0EDTHLO90-6">
+          <mxCell parent="jjQM1GKQJtw0EDTHLO90-1" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#e8dff5;strokeColor=#6f42c1;fontColor=default;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;dashed=1;dashPattern=5 5;fixDash=1;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="481" y="238" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Uses" mermaidId="e:Reservations-&gt;RoomsContract#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.24;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Uses" id="jjQM1GKQJtw0EDTHLO90-7">
+          <mxCell edge="1" parent="jjQM1GKQJtw0EDTHLO90-1" source="jjQM1GKQJtw0EDTHLO90-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=default;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=default;exitX=0.24;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="jjQM1GKQJtw0EDTHLO90-3">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="323" y="137" />
+                <mxPoint x="106" y="137" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Uses" mermaidId="e:Reservations-&gt;PaymentsContract#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.41;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Uses" id="jjQM1GKQJtw0EDTHLO90-8">
+          <mxCell edge="1" parent="jjQM1GKQJtw0EDTHLO90-1" source="jjQM1GKQJtw0EDTHLO90-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=default;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=default;exitX=0.41;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="jjQM1GKQJtw0EDTHLO90-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="350" y="157" />
+                <mxPoint x="298" y="157" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Uses" mermaidId="e:Reservations-&gt;NotificationsContract#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.59;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Uses" id="jjQM1GKQJtw0EDTHLO90-9">
+          <mxCell edge="1" parent="jjQM1GKQJtw0EDTHLO90-1" source="jjQM1GKQJtw0EDTHLO90-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=default;exitX=0.59;exitY=0.99;entryX=0.36;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="jjQM1GKQJtw0EDTHLO90-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="376" y="157" />
+                <mxPoint x="428" y="157" />
+                <mxPoint x="428" y="187" />
+                <mxPoint x="428" y="375" />
+                <mxPoint x="428" y="405" />
+                <mxPoint x="470" y="405" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Implements" mermaidId="e:EmailSender-&gt;NotificationsContract#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.65;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Implements" id="jjQM1GKQJtw0EDTHLO90-10">
+          <mxCell edge="1" parent="jjQM1GKQJtw0EDTHLO90-1" source="jjQM1GKQJtw0EDTHLO90-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=default;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=default;exitX=0.5;exitY=0.99;entryX=0.65;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="jjQM1GKQJtw0EDTHLO90-5">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="557" y="405" />
+                <mxPoint x="514" y="405" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="Forbidden" mermaidId="e:Reservations-&gt;EmailSender#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;strokeColor=#dc3545;strokeWidth=2.5;fontColor=#dc3545;jumpStyle=arc;jumpSize=12;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.76;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;" mermaidBaseValue="Forbidden" id="jjQM1GKQJtw0EDTHLO90-11">
+          <mxCell edge="1" parent="jjQM1GKQJtw0EDTHLO90-1" source="jjQM1GKQJtw0EDTHLO90-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;dashPattern=2 2;fixDash=1;startArrow=none;endArrow=block;endSize=8;strokeColor=#dc3545;strokeWidth=2;fontColor=default;jumpStyle=arc;jumpSize=12;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;exitX=0.76;exitY=0.99;entryX=0.5;entryY=0;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="jjQM1GKQJtw0EDTHLO90-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="402" y="137" />
+                <mxPoint x="557" y="137" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
