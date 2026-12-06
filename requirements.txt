@@ -1,6 +1,6 @@
 # requirements.txt
 # Everything the Python project needs: import-linter from P06, the five packages P07 adds and redis from P08.
-# Install them all at once:  python -m pip install -r requirements.txt
+# Install them all at once:
 fastapi==0.162.0
 uvicorn==0.54.0
 sqlalchemy==2.1.6

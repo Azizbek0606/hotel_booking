@@ -62,6 +62,9 @@ class CountingReservationStore:
         self._stats.add("databaseQueries")
         return self._store.has_overlap(room, stay)
 
+    def next_reservation_id(self) -> str:
+        return self._store.next_reservation_id()
+
     def save(self, reservation: Reservation) -> None:
         self._stats.add("databaseQueries")
         self._store.save(reservation)
@@ -73,7 +76,6 @@ class CountingReservationStore:
     def count_confirmed(self, room: Room, stay: DateRange) -> int:
         self._stats.add("databaseQueries")
         return self._store.count_confirmed(room, stay)
-
 
 def problem(status: int, title: str, detail: str) -> JSONResponse:
     """Problem details (RFC 9457): every error has the same three keys."""
