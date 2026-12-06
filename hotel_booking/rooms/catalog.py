@@ -1,3 +1,4 @@
+# hotel_booking/rooms/catalog.py
 from __future__ import annotations
 
 from dataclasses import dataclass

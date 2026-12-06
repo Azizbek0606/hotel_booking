@@ -1,6 +1,6 @@
 """Tests for the booking service after the P04 refactoring.
 
-Run them from the hotel-booking folder:  python -m unittest -v
+Run them from the hotel_booking folder:  python -m unittest -v
 """
 import unittest
 from datetime import date

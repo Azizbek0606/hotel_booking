@@ -9,6 +9,7 @@ from hotel_booking.notifications import Confirmation, NotificationSender
 from hotel_booking.reservations.domain import DateRange, Guest, Reservation
 from hotel_booking.rooms import Room
 
+
 class ReservationStore(Protocol):
     """What BookingService needs from storage. Today a list in memory; from P07 a database."""
 

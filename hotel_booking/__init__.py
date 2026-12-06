@@ -1,1 +1,0 @@
-"""Rooms: which rooms the hotel sells. Public contract: Room and RoomCatalog."""

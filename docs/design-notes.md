@@ -36,3 +36,5 @@ Must stay the same:
 - Tests: 8 passed (plus 3 architecture contracts kept).
 - Demo: same 9 lines printed as before.
 - Race: still double-books ("Double booking!").
+
+# P07 design notes
