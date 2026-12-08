@@ -1,42 +1,50 @@
-# main.py
-"""P09 - Hotel booking: the P08 app with the booking rule protected by PostgreSQL.
+"""Hotel booking entry point: HTTP API, demo, and race simulation."""
 
-  python main.py             the HTTP API on http://localhost:5080 (HOTEL_PORT changes the port)
-  python main.py --demo      the P06 demo, on a list in memory
-  python main.py --race      the P06 race, on a list in memory
-
-HOTEL_SLOW_STEP makes every booking wait that many seconds between checking and saving, which is
-what makes the race in tools/race_http.py happen on every run instead of now and then.
-"""
 from __future__ import annotations
 
 import os
 import sys
 import threading
 import time
-from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+from typing import Callable
 
 import uvicorn
 from redis import Redis
 from sqlalchemy import create_engine
+from sqlalchemy.engine import Engine
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
+from starlette.responses import Response
 
 from hotel_booking.api import CountingReservationStore, Stats, create_app
 from hotel_booking.api_cache import AvailabilityCache, RedisKeyValueStore
-from hotel_booking.notifications.internal import EmailNotificationSender, QueuedNotificationSender
-from hotel_booking.reservations import BookingResult, BookingService, DateRange, Guest
-from hotel_booking.reservations.internal import InMemoryReservationStore, PostgresReservationStore
+from hotel_booking.api_reads import ReadAnswer, ReadFrom, ReadYourWrites
+from hotel_booking.notifications.internal import (
+    EmailNotificationSender,
+    QueuedNotificationSender,
+)
+from hotel_booking.reservations import (
+    BookingResult,
+    BookingService,
+    DateRange,
+    Guest,
+)
+from hotel_booking.reservations.internal import (
+    InMemoryReservationStore,
+    PostgresIdempotencyStore,
+    PostgresReservationStore,
+)
 from hotel_booking.rooms import Room
 from hotel_booking.rooms.internal import InMemoryRoomCatalog, PostgresRoomCatalog
 
 R7 = Room("R7", "Standard")
 R8 = Room("R8", "Deluxe")
+
 MAYA = Guest("Maya", "maya@example.com")
 OMAR = Guest("Omar", "omar@example.com")
 NORA = Guest("Nora", "nora@example.com")
 
-# The wiring: the only app code that imports the internal modules.
 CATALOG = InMemoryRoomCatalog([R7, R8])
 
 
@@ -66,66 +74,108 @@ def run_demo() -> None:
 
 def run_race() -> None:
     store = InMemoryReservationStore()
-    # Each request now spends half a second between checking and saving.
-    service = BookingService(CATALOG.all(), store, EmailNotificationSender(), slow_step_seconds=0.5)
+    service = BookingService(
+        CATALOG.all(),
+        store,
+        EmailNotificationSender(),
+        slow_step_seconds=0.5,
+    )
     stay = nov(12, 14)
     results: dict[str, BookingResult] = {}
 
     print("Maya and Omar both book R7 for 12-14 Nov at the same moment...")
+
     maya_request = threading.Thread(target=lambda: results.update(Maya=service.reserve(MAYA, R7, stay)))
     omar_request = threading.Thread(target=lambda: results.update(Omar=service.reserve(OMAR, R7, stay)))
+
     maya_request.start()
-    time.sleep(0.1)  # Omar clicks a moment after Maya
+    time.sleep(0.1)
     omar_request.start()
+
     maya_request.join()
     omar_request.join()
 
     print(f"Maya: {results['Maya']}")
     print(f"Omar: {results['Omar']}")
+
     confirmed = store.count_confirmed(R7, stay)
     print(f"Confirmed reservations for R7 on 12-14 Nov: {confirmed}")
-    print("Double booking! Both requests checked before either one saved."
-          if confirmed > 1 else "Only one guest has R7.")
+    print(
+        "Double booking! Both requests checked before either one saved."
+        if confirmed > 1
+        else "Only one guest has R7."
+    )
 
 
 def run_api() -> None:
-    # The wiring for the web app: PostgreSQL and Redis from docker-compose.yml
-    # (HOTEL_DB_PORT and HOTEL_REDIS_PORT only if 5432 or 6379 is taken).
-    engine = create_engine(f"postgresql+psycopg://hotel:hotel@localhost:{os.getenv('HOTEL_DB_PORT', '5477')}/hotel")
+    engine = create_engine(
+        f"postgresql+psycopg://hotel:hotel@localhost:{os.getenv('HOTEL_DB_PORT', '5477')}/hotel"
+    )
+    replica = create_engine(
+        f"postgresql+psycopg://hotel:hotel@localhost:{os.getenv('HOTEL_REPLICA_PORT', '5455')}/hotel"
+    )
+
     rooms = PostgresRoomCatalog(engine).all()
-    # P10: the mail server is slow, and the booking no longer waits for it. HOTEL_EMAIL_SECONDS
-    # makes the sender as slow as a real one; the queue is what keeps that out of the request.
+
     email = EmailNotificationSender(send_seconds=float(os.getenv("HOTEL_EMAIL_SECONDS", "0")))
     notifications = QueuedNotificationSender(
         email,
         capacity=int(os.getenv("HOTEL_QUEUE_CAPACITY", "10")),
         workers=int(os.getenv("HOTEL_WORKERS", "1")),
     )
-    stats = Stats()
-    redis = Redis(host="localhost", port=int(os.getenv("HOTEL_REDIS_PORT", "6379")), decode_responses=True)
-    redis.ping()  # stop here if Redis is not running
-    cache = AvailabilityCache(RedisKeyValueStore(redis))
-    # Step 1 widens the gap between the check and the save, so the race happens every run.
-    slow_step = float(os.getenv("HOTEL_SLOW_STEP", "0"))
 
-    @contextmanager
-    def unit_of_work():
-        # One request: a fresh store over its own session, counted for GET /stats; save what changed at the end.
+    stats = Stats()
+
+    redis = Redis(
+        host="localhost",
+        port=int(os.getenv("HOTEL_REDIS_PORT", "6379")),
+        decode_responses=True,
+    )
+    redis.ping()
+    cache = AvailabilityCache(RedisKeyValueStore(redis))
+
+    slow_step = float(os.getenv("HOTEL_SLOW_STEP", "0"))
+    own_writes = ReadYourWrites(
+        lambda: datetime.now(timezone.utc),
+        timedelta(seconds=int(os.getenv("HOTEL_READ_YOUR_WRITES_SECONDS", "5"))),
+    )
+
+    def unit_of_work(work):
         with Session(engine) as session:
             store = PostgresReservationStore(session, rooms)
-            yield BookingService(rooms, CountingReservationStore(store, stats), notifications, slow_step_seconds=slow_step)
-            store.save_changes()
+            keys = PostgresIdempotencyStore(session)
+            answer = work(
+                BookingService(
+                    rooms,
+                    CountingReservationStore(store, stats),
+                    notifications,
+                    slow_step_seconds=slow_step,
+                ),
+                keys,
+            )
+            if 200 <= answer.status_code < 300:
+                store.save_changes()
+            else:
+                session.rollback()
+            return answer
 
-    # Step 4 of P09 starts a second instance with HOTEL_PORT=5081, against the same database.
-    try:
-        uvicorn.run(create_app(rooms, unit_of_work, stats, cache, notifications.counts),
-                    host="localhost", port=int(os.getenv("HOTEL_PORT", "5080")))
-    finally:
-        # P10 Step 6: drain the queue before the worker stops, so a polite shutdown owes nobody
-        # an email. Nothing here helps with kill -9: see docs/queue-trace.md.
-        print("Draining the notification queue...")
-        notifications.close(drain=True)
-        print(f"Notification worker stopped. {notifications.counts()}")
+    def read_on(database: Engine, work: Callable[[BookingService], Response]) -> Response:
+        with Session(database) as session:
+            store = PostgresReservationStore(session, rooms)
+            return work(BookingService(rooms, CountingReservationStore(store, stats), notifications))
+
+    def reads(wanted: ReadFrom, work: Callable[[BookingService], Response]) -> ReadAnswer:
+        if wanted == ReadFrom.REPLICA:
+            try:
+                return ReadAnswer(read_on(replica, work), ReadFrom.REPLICA)
+            except OperationalError as error:
+                details = " ".join(str(error.orig).split())
+                print(f"The replica did not answer ({details}); reading from the primary.")
+        return ReadAnswer(read_on(engine, work), ReadFrom.PRIMARY)
+
+    app = create_app(rooms, unit_of_work, reads, own_writes, stats, cache)
+    port = int(os.getenv("HOTEL_PORT", "5080"))
+    uvicorn.run(app, host="127.0.0.1", port=port)
 
 
 if __name__ == "__main__":

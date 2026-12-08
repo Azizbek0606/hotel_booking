@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Hotel booking API
-  version: 1.2.0
+  version: 1.4.0
   description: Search free rooms, book a room and cancel a reservation.
 servers:
   - url: http://localhost:5080

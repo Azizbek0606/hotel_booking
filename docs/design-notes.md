@@ -46,3 +46,5 @@ Must stay the same:
 - Software transactional memory: composes shared in-memory state changes without locks, whereas there is no shared state to compose here.
 - Chosen shape — bounded queue and worker: a bounded in-memory queue with a worker and counted rejections fits single-stage fire-and-forget work that must not block the request or grow without limit.
 - Remaining limit: because the queue is in memory, a process crash or `kill -9` still loses queued confirmations.
+
+# P11 design notes
