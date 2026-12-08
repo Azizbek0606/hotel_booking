@@ -18,6 +18,8 @@ from fastapi import Body, FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 
+from hotel_booking.api_cache import AvailabilityCache
+from hotel_booking.notifications import NotificationCounts
 from hotel_booking.reservations import BookingResult, BookingService, DateRange, Guest, Reservation, ReservationStore
 from hotel_booking.rooms import Room
 
@@ -77,6 +79,7 @@ class CountingReservationStore:
         self._stats.add("databaseQueries")
         return self._store.count_confirmed(room, stay)
 
+
 def problem(status: int, title: str, detail: str) -> JSONResponse:
     """Problem details (RFC 9457): every error has the same three keys."""
     return JSONResponse({"title": title, "status": status, "detail": detail}, status,
@@ -108,6 +111,7 @@ def create_app(
     unit_of_work: UnitOfWork,
     stats: Stats,
     cache: AvailabilityCache,
+    notification_counts: Callable[[], NotificationCounts] | None = None,
 ) -> FastAPI:
     # docs/openapi.yaml is the contract, so FastAPI must not publish one of its own.
     app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
@@ -122,7 +126,16 @@ def create_app(
 
     @app.get("/stats")
     def read_stats() -> JSONResponse:
-        return JSONResponse(stats.as_dict())
+        payload = stats.as_dict()
+        if notification_counts is not None:
+            counts = notification_counts()
+            payload.update({
+                "notificationsAccepted": counts.accepted,
+                "notificationsRejected": counts.rejected,
+                "notificationsCompleted": counts.completed,
+                "notificationsQueued": counts.queued,
+            })
+        return JSONResponse(payload)
 
     @app.get("/rooms/availability")
     def find_free_rooms(checkIn: str = "", checkOut: str = "", limit: str = "20", after: str = "") -> JSONResponse:
@@ -188,4 +201,3 @@ def create_app(
         return Response(status_code=204)
 
     return app
-

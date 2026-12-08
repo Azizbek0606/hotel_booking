@@ -37,4 +37,12 @@ Must stay the same:
 - Demo: same 9 lines printed as before.
 - Race: still double-books ("Double booking!").
 
-# P07 design notes
+# P10 design notes
+
+- Actor: would serialise bookings per room and move the booking rule out of the database, even though ADR-003 already places the booking rule in PostgreSQL.
+- Reactive pipeline: builds protocol-level backpressure across many stages, whereas confirmation delivery is a single stage that does not need multi-stage stream machinery.
+- Fork-join: splits work and waits for all branches to finish, whereas sending a confirmation email is not part of the booking and nobody waits for it.
+- Structured concurrency: binds tasks to a parent scope so they do not outlive it, whereas confirmation emails are meant to outlive the HTTP request.
+- Software transactional memory: composes shared in-memory state changes without locks, whereas there is no shared state to compose here.
+- Chosen shape — bounded queue and worker: a bounded in-memory queue with a worker and counted rejections fits single-stage fire-and-forget work that must not block the request or grow without limit.
+- Remaining limit: because the queue is in memory, a process crash or `kill -9` still loses queued confirmations.

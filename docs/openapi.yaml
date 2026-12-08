@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
   title: Hotel booking API
-  version: 1.1.0
+  version: 1.2.0
   description: Search free rooms, book a room and cancel a reservation.
 servers:
-- url: http://localhost:5080
+  - url: http://localhost:5080
 paths:
   /stats:
     get:
@@ -79,7 +79,7 @@ paths:
           description: InvalidRequest when the body is not JSON (or not sent as application/json) or a field is missing, empty or not text; InvalidDates when a date is not a date such as 2026-11-12 or checkOut is not after checkIn; UnknownRoom when the hotel has no such room.
         "409":
           $ref: "#/components/responses/Problem"
-          description: Unavailable when the room is booked for at least one night of the stay.
+          description: Unavailable when the room is booked for at least one night of this stay.
   /reservations/{id}:
     delete:
       operationId: cancel
@@ -106,6 +106,18 @@ components:
         databaseQueries: { type: integer, minimum: 0, description: Questions the reservation store sent to PostgreSQL. }
         cacheHits: { type: integer, minimum: 0, description: Searches answered from a copy in Redis. }
         cacheMisses: { type: integer, minimum: 0, description: Searches that found no copy and asked PostgreSQL. }
+        notificationsAccepted:
+          type: integer
+          description: Confirmation emails the queue took.
+        notificationsRejected:
+          type: integer
+          description: Confirmation emails refused because the queue was full. The booking still succeeded.
+        notificationsCompleted:
+          type: integer
+          description: Confirmation emails the worker has finished sending.
+        notificationsQueued:
+          type: integer
+          description: Confirmation emails waiting right now.
     Room:
       type: object
       required: [number, type]
