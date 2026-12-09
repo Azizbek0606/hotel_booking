@@ -111,7 +111,8 @@ class IdempotencyKeyRow(ReservationsTables):
 
 class PostgresReservationStore:
     """Keeps reservations in PostgreSQL. main.py creates one per request (a unit of work): it
-    remembers the reservations it hands out, and save_changes writes their changes and commits."""
+    remembers the reservations it hands out, and save_changes writes their changes. It never commits:
+    P12b's unit of work in main.py decides that - alone, or together with the payments database."""
 
     def __init__(self, session: Session, rooms: list[Room]) -> None:
         self._session = session
@@ -135,7 +136,7 @@ class PostgresReservationStore:
                              check_out=reservation.stay.check_out, status=reservation.status.value)
         try:
             # A SAVEPOINT, so a refused INSERT rolls back only this statement. Without it the whole
-            # request's transaction would be poisoned and save_changes could not commit.
+            # request's transaction would be poisoned and the unit of work could not commit.
             with self._session.begin_nested():
                 self._session.add(row)
                 self._session.flush()  # INSERT now: the constraint answers here, not at commit
@@ -160,10 +161,11 @@ class PostgresReservationStore:
         return self._session.scalar(select(func.count()).select_from(self._confirmed(room, stay).subquery()))
 
     def save_changes(self) -> None:
-        """The end of the request: copy each loaded reservation's status to its row; SQLAlchemy writes what changed."""
+        """The end of the request: copy each loaded reservation's status to its row; SQLAlchemy writes
+        what changed. P12b: flush, not commit - the unit of work commits, or prepares, the transaction."""
         for row, reservation in self._loaded:
             row.status = reservation.status.value
-        self._session.commit()
+        self._session.flush()
 
     @staticmethod
     def _confirmed(room: Room, stay: DateRange):

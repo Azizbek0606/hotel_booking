@@ -16,6 +16,10 @@ class DateRange:
     def overlaps(self, other: DateRange) -> bool:
         return self.check_in < other.check_out and other.check_in < self.check_out
 
+    def nights(self) -> int:
+        """P12b: how many nights the stay is - what the deposit is counted by. 12-14 Nov is 2."""
+        return (self.check_out - self.check_in).days
+
 
 @dataclass(frozen=True)
 class Guest:
