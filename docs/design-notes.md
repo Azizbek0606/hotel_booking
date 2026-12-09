@@ -48,3 +48,10 @@ Must stay the same:
 - Remaining limit: because the queue is in memory, a process crash or `kill -9` still loses queued confirmations.
 
 # P11 design notes
+
+# P12b design notes
+
+- A booking now writes two databases: the reservation in the hotel database, the deposit (120 EUR a night) in the payments database.
+- The app is the coordinator: PREPARE on both, the decision in the decisions table, then COMMIT PREPARED on both (docs/adr-007-two-phase-commit.md).
+- The coordinator has its own small connection pools, so phase two never waits for a connection a request is holding.
+- A stuck promise is finished by hand from the decisions table (docs/two-databases.md); nothing does it automatically yet.
